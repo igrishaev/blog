@@ -692,7 +692,7 @@ select
 from
     upsert
 where
-        doc_old is not null
+    doc_old is not null
     and not exists(
       select id from history
       where
