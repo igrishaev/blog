@@ -1,5 +1,6 @@
 
-PORT := 4001
+PORT = 4001
+USERNAME = igrishaev
 
 all: clear pull build deploy
 
@@ -8,6 +9,13 @@ pull:
 
 docker-build:
 	docker build --no-cache -t blog .
+
+docker-login:
+	docker login -u ${USERNAME}
+
+docker-push:
+	docker tag blog:latest ${USERNAME}/blog:latest
+	docker push ${USERNAME}/blog:latest
 
 DOCKER_BASE=docker run -it --rm -p $(PORT):$(PORT) -v $(CURDIR):/blog blog
 
