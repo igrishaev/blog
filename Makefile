@@ -1,6 +1,8 @@
 
 PORT = 4001
 USERNAME = igrishaev
+IMG = blog:latest
+
 
 all: clear pull build deploy
 
@@ -14,10 +16,10 @@ docker-login:
 	docker login -u ${USERNAME}
 
 docker-push:
-	docker tag blog:latest ${USERNAME}/blog:latest
-	docker push ${USERNAME}/blog:latest
+	docker tag ${IMG} ${USERNAME}/${IMG}
+	docker push ${USERNAME}/${IMG}
 
-DOCKER_BASE=docker run -it --rm -p $(PORT):$(PORT) -v $(CURDIR):/blog blog
+DOCKER_BASE=docker run -it --rm -p $(PORT):$(PORT) -v $(CURDIR):/blog ${USERNAME}/${IMG}
 
 run:
 	$(DOCKER_BASE)
